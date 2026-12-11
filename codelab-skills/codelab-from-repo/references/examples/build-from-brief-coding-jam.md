@@ -140,7 +140,7 @@ Once you open Antigravity and pick a project, you land in the **Agent Manager vi
 │   │                                           │     │
 │   └───────────────────────────────────────────┘     │
 │                                                     │
-│   [Model: Gemini 3 Flash ▼]            ⬆ Send       │
+│   [Model: Gemini 4 Hydrogen ▼]         ⬆ Send       │
 │                                                     │
 └─────────────────────────────────────────────────────┘
 ```
@@ -148,7 +148,7 @@ Once you open Antigravity and pick a project, you land in the **Agent Manager vi
 The parts you'll interact with:
 
 - **Chat input** — labeled **"Ask anything"**. This is where you paste prompts.
-- **Model picker** — a dropdown at the bottom. Default is **Gemini 3 Flash** (fast). Switch to **Gemini 3.1 Pro** for harder tasks like generating design docs or writing code.
+- **Model picker** — a dropdown at the bottom. Default is **Gemini 4 Hydrogen** (fast). Switch to **Gemini 4 Neon** for harder tasks like generating design docs or writing code.
 - **Send button** — the **⬆ arrow** (or just press Enter).
 - **Workspace card** — shows which project the agent is working on.
 
@@ -217,7 +217,7 @@ The Agent Manager view opens with your new (empty) workspace selected.
 
 👉 Press **Cmd+L** (Mac) or **Ctrl+L** (Win/Linux) to focus the chat input.
 
-👉 Confirm the model picker at the bottom shows **Gemini 3 Flash** (default — fine for this).
+👉 Confirm the model picker at the bottom shows **Gemini 4 Hydrogen** (default — fine for this).
 
 📝 **Simplest prompt — paste this into the chat:**
 
@@ -333,14 +333,14 @@ Coding Jam is an **8-week program** with a different mini-project each week. **Y
 
 | Week | Project | Repo URL |
 |------|---------|----------|
-| 1 | AI Hairstyle Try-On | `https://github.com/cuppibla/codingjam-glow-up` |
-| 2 | AI Avatar Generator | `https://github.com/cuppibla/codingjam-avatar-studio` |
-| 3 | My Special Year Calendar | `https://github.com/cuppibla/codingjam-year-in-poetry` |
-| 4 | Fridge to Recipe | `https://github.com/cuppibla/codingjam-fridge-chef` |
-| 5 | AI Mood Jar | `https://github.com/cuppibla/codingjam-moodjar` |
-| 6 | One-Page Portfolio | `https://github.com/cuppibla/codingjam-my-corner` |
-| 7 | Resume Tailor | `https://github.com/cuppibla/codingjam-bulletproof` |
-| 8 | AI Character Chat | `https://github.com/cuppibla/codingjam-character-chat` |
+| 1 | AI Hairstyle Try-On | `https://github.com/gca-americas/codingjam-glow-up` |
+| 2 | AI Avatar Generator | `https://github.com/gca-americas/codingjam-avatar-studio` |
+| 3 | My Special Year Calendar | `https://github.com/gca-americas/codingjam-year-in-poetry` |
+| 4 | Fridge to Recipe | `https://github.com/gca-americas/codingjam-fridge-chef` |
+| 5 | AI Mood Jar | `https://github.com/gca-americas/codingjam-moodjar` |
+| 6 | One-Page Portfolio | `https://github.com/gca-americas/codingjam-my-corner` |
+| 7 | Resume Tailor | `https://github.com/gca-americas/codingjam-bulletproof` |
+| 8 | AI Character Chat | `https://github.com/gca-americas/codingjam-character-chat` |
 
 > aside positive
 > **Drop-in this week? No problem.** Pick today's row. The codelab works exactly the same for any week.
@@ -359,7 +359,7 @@ The welcome screen reappears with the three big buttons.
 
 👉 A dialog appears with **one input field** labeled something like "Repository URL" or "Git URL".
 
-👉 **Paste the URL** for today's week from the table above (e.g., `https://github.com/cuppibla/codingjam-glow-up`).
+👉 **Paste the URL** for today's week from the table above (e.g., `https://github.com/gca-americas/codingjam-glow-up`).
 
 👉 Click **Continue** (or **Next**).
 
@@ -422,11 +422,11 @@ Take a quick look — we'll come back here AFTER to verify new folders appeared.
 📝 **Paste this prompt:**
 
 ```
-Please install the workshop skills into this workspace's .agent/skills/ 
+Please install the workshop skills into this workspace's .agents/skills/ 
 folder. Run these two git clones from the project root:
 
-1. git clone https://github.com/cuppibla/skills-garden .agent/skills/skills-garden
-2. git clone https://github.com/google-gemini/gemini-skills .agent/skills/gemini-skills
+1. git clone https://github.com/gca-americas/skills-garden .agents/skills/skills-garden
+2. git clone https://github.com/google-gemini/gemini-skills .agents/skills/gemini-skills
 
 When Antigravity asks permission to run each command, I'll click Allow.
 
@@ -442,15 +442,15 @@ When done, list the skills that are now available in this workspace.
 The agent says something like:
 
 ```
-I'll create the .agent/skills/ folder and clone both repos into it.
+I'll create the .agents/skills/ folder and clone both repos into it.
 
-Running: git clone https://github.com/cuppibla/skills-garden .agent/skills/skills-garden
+Running: git clone https://github.com/gca-americas/skills-garden .agents/skills/skills-garden
 ```
 
 🔔 **Pop-up #1:**
 
 ```
-Allow this command? `git clone https://github.com/cuppibla/skills-garden ...`
+Allow this command? `git clone https://github.com/gca-americas/skills-garden ...`
 [Allow] [Always allow for git clone] [Deny]
 ```
 
@@ -472,7 +472,7 @@ Allow this command? `git clone https://github.com/google-gemini/gemini-skills ..
 🤖 **The agent should report:**
 
 ```
-✅ Skills installed at .agent/skills/
+✅ Skills installed at .agents/skills/
 
 Available skills:
 - skills-garden/design-doc-skills/pm-design-doc
@@ -487,11 +487,11 @@ Available skills:
 - gemini-skills/skills/gemini-interactions-api
 ```
 
-👉 **Check your file list.** You should now see a new `.agent/` folder. Click to expand it:
+👉 **Check your file list.** You should now see a new `.agents/` folder. Click to expand it:
 
 ```
 codingjam-week-1/
-├── .agent/              ← NEW!
+├── .agents/              ← NEW!
 │   └── skills/
 │       ├── skills-garden/
 │       └── gemini-skills/
@@ -515,7 +515,7 @@ codingjam-week-1/
 > aside positive
 > **About permission pop-ups:** Antigravity asks before running each shell command. This is a safety feature — *good*. For our 2 git clones, click Allow. Don't disable security ("Turbo mode") just for this workshop.
 
-✅ **Checkpoint:** Your file list shows a new `.agent/skills/` folder with both `skills-garden/` and `gemini-skills/` inside.
+✅ **Checkpoint:** Your file list shows a new `.agents/skills/` folder with both `skills-garden/` and `gemini-skills/` inside.
 
 ---
 
@@ -573,7 +573,7 @@ DO NOT generate any plans, docs, or code yet. Just give me the 3
 bullets and wait for my next instruction.
 ```
 
-🎯 **MODEL: Gemini 3 Flash (default)** — this is a simple summarization task.
+🎯 **MODEL: Gemini 4 Hydrogen (default)** — this is a simple summarization task.
 
 🤖 **What you'll see:**
 
@@ -608,7 +608,7 @@ DO NOT generate any plans, docs, or code yet. Just ask me the questions
 and wait for my answers.
 ```
 
-🎯 **MODEL: Gemini 3 Flash (default)** — simple Q&A.
+🎯 **MODEL: Gemini 4 Hydrogen (default)** — simple Q&A.
 
 🤖 **What the agent will ask** (example):
 
@@ -679,13 +679,13 @@ Now AI writes **three plans, on paper**, before any code happens. We do all thre
 | **ui.md** | What screens look like, colors, fonts, layout | `ux-design-doc` |
 | **engineering.md** | Tech stack, file structure, **+ Testing strategy section** | `eng-design-doc` |
 
-### Step 5.1 — Switch to Gemini 3.1 Pro (Recommended)
+### Step 5.1 — Switch to Gemini 4 Neon (Recommended)
 
 Design doc generation benefits from a smarter model.
 
 👉 In the chat, find the **model picker dropdown at the bottom**.
 
-👉 Click it, select **Gemini 3.1 Pro** (exact label depends on your version).
+👉 Click it, select **Gemini 4 Neon** (exact label depends on your version).
 
 > aside positive
 > **Why switch?** Pro is slower (~30s vs 10s per doc) but writes better-structured docs. For one-shot deep tasks like design docs, Pro is worth the wait. You can switch back to Flash later.
@@ -697,13 +697,13 @@ Design doc generation benefits from a smarter model.
 ```
 Apply all three design-doc skills in this order:
 
-1. pm-design-doc from .agent/skills/skills-garden/design-doc-skills/pm-design-doc/
+1. pm-design-doc from .agents/skills/skills-garden/design-doc-skills/pm-design-doc/
    → Generates product.md
 
-2. ux-design-doc from .agent/skills/skills-garden/design-doc-skills/ux-design-doc/
+2. ux-design-doc from .agents/skills/skills-garden/design-doc-skills/ux-design-doc/
    → Generates ui.md (based on the product.md you just created)
 
-3. eng-design-doc from .agent/skills/skills-garden/design-doc-skills/eng-design-doc/
+3. eng-design-doc from .agents/skills/skills-garden/design-doc-skills/eng-design-doc/
    → Generates engineering.md (based on product.md, ui.md, and @BRIEF.md)
    → MUST include a "Testing strategy" section with real content
      (specific functions to unit-test, one integration test per major flow,
@@ -757,7 +757,7 @@ codingjam-week-1/
 ├── engineering.md      ← NEW
 ├── BRIEF.md
 ├── reference/
-└── .agent/
+└── .agents/
 ```
 
 If any are missing, paste:
@@ -909,11 +909,11 @@ The biggest section of the codelab. AI takes the three docs and builds the app �
 
 Your `engineering.md` already specifies what tests should exist (the Testing strategy section). The implementation isn't complete until those tests pass. So we do both in one stage.
 
-### Step 7.1 — Switch to Gemini 3.1 Pro
+### Step 7.1 — Switch to Gemini 4 Neon
 
 Code generation + test writing benefits a lot from Pro.
 
-👉 In the chat, set the model picker to **Gemini 3.1 Pro**.
+👉 In the chat, set the model picker to **Gemini 4 Neon**.
 
 ### Step 7.2 — Ask AI to Build the Code AND the Tests
 
@@ -934,7 +934,7 @@ PART 1 — IMPLEMENT THE APP CODE
 
 PART 2 — APPLY THE TEST-GATE SKILL
 After the code is written, apply the test-driven-dev skill from
-.agent/skills/skills-garden/eng-skills/test-driven-dev.md.
+.agents/skills/skills-garden/eng-skills/test-driven-dev.md.
 
 Use the "Testing strategy" section in @engineering.md as the test plan.
 
@@ -1181,8 +1181,8 @@ Back in Antigravity, press **Cmd+L** to focus the chat.
 📝 **Prompt to paste (replace the `<<<...>>>` markers first!):**
 
 ```
-Apply the gemini-api-dev skill from .agent/skills/gemini-skills/skills/gemini-api-dev/.
-(If that skill isn't found, fall back to .agent/skills/skills-garden/eng-skills/gemini-api.md)
+Apply the gemini-api-dev skill from .agents/skills/gemini-skills/skills/gemini-api-dev/.
+(If that skill isn't found, fall back to .agents/skills/skills-garden/eng-skills/gemini-api.md)
 
 Create a .env file in the backend folder with these settings:
 - GEMINI_API_KEY=<<<PASTE_YOUR_API_KEY_HERE>>>
@@ -1422,7 +1422,7 @@ Both are great practice. **Neither is required to ship.** The MVP is the win.
 
 ### Step 10.1 — For Expand
 
-🎯 **MODEL: Gemini 3.1 Pro**
+🎯 **MODEL: Gemini 4 Neon**
 
 📝 **Paste this:**
 
@@ -1439,7 +1439,7 @@ I want to add this feature: [describe it].
 
 ### Step 10.2 — For Pivot
 
-🎯 **MODEL: Gemini 3.1 Pro**
+🎯 **MODEL: Gemini 4 Neon**
 
 📝 **Paste this:**
 
@@ -1501,7 +1501,7 @@ Two style references live in the skills you installed:
 📝 **To try one:**
 
 ```
-Apply the cloud-pup style from .agent/skills/skills-garden/ux-design-skills/cloud-pup.md 
+Apply the cloud-pup style from .agents/skills/skills-garden/ux-design-skills/cloud-pup.md 
 to the current frontend.
 ```
 
@@ -1571,8 +1571,8 @@ This works for any project, any tool, any AI. Today's app was just practice.
 - [Antigravity Skills Docs](https://antigravity.google/docs/skills)
 - [Antigravity Conversation View](https://antigravity.google/docs/conversation-view)
 - [Official Gemini Skills (Google)](https://github.com/google-gemini/gemini-skills)
-- [Coding Jam Starter (all 8 weeks)](https://github.com/cuppibla/coding-jam-starter)
-- [Skills Garden (the skills we used)](https://github.com/cuppibla/skills-garden)
+- [Coding Jam Starter (all 8 weeks)](https://github.com/gca-americas/coding-jam)
+- [Skills Garden (the skills we used)](https://github.com/gca-americas/skills-garden)
 - [Gemini API Documentation](https://ai.google.dev/docs)
 - [FastAPI Documentation](https://fastapi.tiangolo.com)
 

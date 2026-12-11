@@ -51,7 +51,7 @@ checkpoint is expected.
 
 ### 4. Version-pinned, doc-anchored
 - Pin every model id, SDK, and tool version — in the **Core Technologies** table
-  and in Prerequisites (e.g. `gemini-3-flash-preview`, `veo-3.1-fast-generate-001`,
+  and in Prerequisites (e.g. `gemini-4-hydrogen`, `veo-3.1-fast-generate-001`,
   `Python 3.11`).
 - Every code snippet is traceable to a real file: head it with `# from <path>` or
   `# Simplified from <path>`.
@@ -67,7 +67,7 @@ id: <kebab-case-codelab-id>
 title: Build & Deploy <X> with <Y>
 summary: <one-sentence what-they-build, present tense>
 authors: Qingyue (Annie) Wang
-keywords: <FreeTag1>,<FreeTag2>,category:AiAndMachineLearning,category:Cloud,docType:Codelab,language:Python,product:CloudRun,product:VertexAi,skill:Intermediate
+keywords: <FreeTag1>,<FreeTag2>,category:AiAndMachineLearning,category:Cloud,docType:Codelab,language:Python,product:CloudRun,product:Gemini,skill:Intermediate
 award_behavior: AWARD_BEHAVIOR_ENABLE
 layout: paginated
 duration: 45

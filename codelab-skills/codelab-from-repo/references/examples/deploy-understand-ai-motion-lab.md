@@ -160,7 +160,7 @@ gcloud services enable \
 > |-----|---------|
 > | `run.googleapis.com` | **Cloud Run** — hosts our backend and frontend as serverless containers |
 > | `cloudbuild.googleapis.com` | **Cloud Build** — builds Docker images from source code |
-> | `aiplatform.googleapis.com` | **Vertex AI** — access to Gemini and Veo models |
+> | `aiplatform.googleapis.com` | **Gemini platform** — access to Gemini and Veo models |
 > | `storage.googleapis.com` | **Cloud Storage** — stores uploaded videos, frames, and generated assets |
 > | `artifactregistry.googleapis.com` | **Artifact Registry** — stores built Docker images |
 
@@ -191,7 +191,7 @@ POST /api/upload/{video_id}  →  gs://BUCKET/uploads/{video_id}.webm
 
 ### Stage 2: Gemini Motion Analysis
 
-The backend sends the uploaded video to **Gemini Flash** (`gemini-3-flash-preview`) for structured analysis.
+The backend sends the uploaded video to **Gemini Flash** (`gemini-4-hydrogen`) for structured analysis.
 
 > aside positive
 > **What Gemini Extracts:**
@@ -205,12 +205,12 @@ The backend sends the uploaded video to **Gemini Flash** (`gemini-3-flash-previe
 
 **How it works** (`backend/app/services/gemini_service.py`):
 
-The service uses the Vertex AI SDK's `client.models.generate_content()` with the video as a `Part.from_uri` input and a structured prompt. The `response_mime_type="application/json"` ensures Gemini returns parseable JSON. The model also uses `ThinkingConfig(thinking_budget=1024)` for better reasoning about motion phases.
+The service uses the Google Gen AI SDK's `client.models.generate_content()` with the video as a `Part.from_uri` input and a structured prompt. The `response_mime_type="application/json"` ensures Gemini returns parseable JSON. The model also uses `ThinkingConfig(thinking_budget=1024)` for better reasoning about motion phases.
 
 ```python
 # Simplified from gemini_service.py
 response = client.models.generate_content(
-   model="gemini-3-flash-preview",
+   model="gemini-4-hydrogen",
    contents=[
        types.Part.from_uri(file_uri=gcs_uri, mime_type="video/webm"),
        MOTION_ANALYSIS_PROMPT,  # detailed prompt template
@@ -227,7 +227,7 @@ analysis = json.loads(response.text)
 
 ### Stage 3: Nano Banana Avatar Generation
 
-Using the **best frame** extracted from the video, **Gemini Flash Image** (`gemini-3.1-flash-image-preview`) generates a 1024×1024 stylized avatar.
+Using the **best frame** extracted from the video, **Gemini Flash Image** (`gemini-nano-banana-3`) generates a 1024×1024 stylized avatar.
 
 > aside positive
 > **Why "Nano Banana"?**
@@ -238,7 +238,7 @@ Using the **best frame** extracted from the video, **Gemini Flash Image** (`gemi
 ```python
 # Simplified from nano_banana_service.py
 response = client.models.generate_content(
-   model="gemini-3.1-flash-image-preview",
+   model="gemini-nano-banana-3",
    contents=[
        types.Content(role="user", parts=[
            types.Part.from_bytes(data=frame_bytes, mime_type="image/png"),
@@ -365,7 +365,7 @@ chmod +x setup.sh
 > aside positive
 > **What `setup.sh` does:**
 >
-> 1. Creates a **service account** (`gemini-motion-lab-sa`) for the backend to access GCS and Vertex AI
+> 1. Creates a **service account** (`gemini-motion-lab-sa`) for the backend to access GCS and Gemini platform
 > 2. Creates a **GCS bucket** (`gemini-motion-lab-$PROJECT_ID`) with CORS configured for browser uploads
 > 3. Generates a **`.env` file** with all required environment variables pre-filled
 
@@ -383,7 +383,7 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
  --member="serviceAccount:gemini-motion-lab-sa@${PROJECT_ID}.iam.gserviceaccount.com" \
  --role="roles/storage.admin"
 
-# 2. Vertex AI User — call Gemini and Veo models
+# 2. Gemini platform / Vertex AI User — call Gemini and Veo models
 gcloud projects add-iam-policy-binding $PROJECT_ID \
  --member="serviceAccount:gemini-motion-lab-sa@${PROJECT_ID}.iam.gserviceaccount.com" \
  --role="roles/aiplatform.user"
@@ -405,7 +405,7 @@ gcloud iam service-accounts add-iam-policy-binding \
 > | Role | Purpose |
 > |------|---------|
 > | `roles/storage.admin` | Full access to read, write, and manage objects in Cloud Storage — needed for video uploads, frames, and composed outputs |
-> | `roles/aiplatform.user` | Make predictions using Vertex AI models — required for Gemini analysis, Nano Banana avatar generation, and Veo video creation |
+> | `roles/aiplatform.user` | Make predictions using Gemini platform models — required for Gemini analysis, Nano Banana avatar generation, and Veo video creation |
 > | `roles/iam.serviceAccountTokenCreator` | Generate **signed URLs** so the share page can serve videos to mobile phones via time-limited links |
 
 ### 3. Verify Your `.env` File
@@ -564,7 +564,7 @@ The frontend uses a **multi-stage build** — first building the React app, then
 
 ```dockerfile
 # frontend/Dockerfile
-FROM node:20-alpine AS builder               # Stage 1: Build
+FROM node:22-alpine AS builder               # Stage 1: Build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -677,7 +677,7 @@ You'll see log lines tracing the pipeline:
 
 ```
 Pipeline started for video_id=abc123
-Gemini model used: gemini-3-flash-preview
+Gemini model used: gemini-4-hydrogen
 Avatar generated: style=pixel-hero size=450KB time=8.2s
 Veo model used: veo-3.1-fast-generate-001
 Pipeline: Veo complete for video_id=abc123
