@@ -1,6 +1,6 @@
 # 🌱 Skills Garden
 
-A small library of [Agent Skills](https://antigravity.google/docs/skills) used in the **Coding Jam** workshop and personal vibe-coding projects. Each skill is a folder containing a `SKILL.md` that teaches an AI agent (Antigravity, Claude Code, Gemini CLI, Cursor, etc.) how to do one thing well.
+A small library of [Agent Skills](https://antigravity.google/docs/skills) used in the **Coding Jam** workshop and personal vibe-coding projects. Each skill is a folder containing a `SKILL.md` that teaches an AI agent (Antigravity, Antigravity CLI, Claude Code, Cursor, etc.) how to do one thing well.
 
 ## What's in here
 
@@ -16,19 +16,19 @@ A small library of [Agent Skills](https://antigravity.google/docs/skills) used i
 Workspace-scoped install only affects the current project — no global pollution. From an open Antigravity workspace, paste this in the agent chat:
 
 ```
-Please clone https://github.com/cuppibla/skills-garden into .agent/skills/skills-garden.
+Please clone https://github.com/gca-americas/skills-garden into .agents/skills/skills-garden.
 When Antigravity asks permission to run git clone, click Allow.
 List the skills now available in this workspace when done.
 ```
 
-Antigravity proposes the `git clone`, you click Allow once, and the skills are installed inside `<workspace>/.agent/skills/skills-garden/`. When the project folder is deleted, the skills go with it.
+Antigravity proposes the `git clone`, you click Allow once, and the skills are installed inside `<workspace>/.agents/skills/skills-garden/`. When the project folder is deleted, the skills go with it.
 
 ## Install globally (across all your Antigravity projects)
 
 If you want these skills available in every workspace:
 
 ```bash
-git clone https://github.com/cuppibla/skills-garden ~/.gemini/antigravity/skills/skills-garden
+git clone https://github.com/gca-americas/skills-garden ~/.agents/skills/skills-garden
 ```
 
 ## Use a single skill from this repo
@@ -50,7 +50,7 @@ If you're running the Coding Jam workshop or building anything serious: **`eng-s
 
 ## Related
 
-- [Coding Jam Starter](https://github.com/cuppibla/coding-jam-starter) — the 8-week workshop briefs
+- [Coding Jam](https://github.com/gca-americas/coding-jam) — the 8-week workshop projects
 - [Official Gemini skills (Google)](https://github.com/google-gemini/gemini-skills) — `gemini-api-dev`, `gemini-live-api-dev`, `gemini-interactions-api`
 
 ## License
